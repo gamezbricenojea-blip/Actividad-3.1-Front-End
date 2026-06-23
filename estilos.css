@@ -8,37 +8,38 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    background-color: #f7f5f0;
+    background-color: #4e3c10;
     color: #333333;
-    min-width: 1200px; 
+    overflow-x: hidden; 
 }
 
 main, header, nav, footer {
-    width: 1100px;
+    width: 100%;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 20px;
 }
+
 header {
     text-align: center;
-    background-color: #3e2723;
+    background-color: #4b2720; 
     color: #ffffff;
-    border-bottom: 5px solid #d84315; 
+    border-bottom: 5px solid #e7e7e7; 
     padding: 40px 20px;
     margin-top: 20px;
     border-radius: 8px 8px 0 0;
 }
 
-header h1 {
-    font-size: 2.8rem;
-    margin-bottom: 10px;
+header h1 { 
+    font-size: 2.5rem; 
+    margin-bottom: 10px; 
 }
 
-header p {
+header p { 
+    font-size: 1.1rem; 
+    opacity: 0.9; 
     text-align: center;
-    font-size: 1.2rem;
-    margin-bottom: 0;
-    opacity: 0.9;
-}   
+}
 
 nav {
     background-color: #d84315; 
@@ -48,12 +49,14 @@ nav {
     padding: 15px 20px;
     border-radius: 0 0 8px 8px;
     margin-bottom: 30px;
+    position: relative;
+    z-index: 100;
 }
 
 nav ul {
     list-style: none;
     display: flex;
-    gap: 30px;
+    gap: 25px;
 }
 
 nav ul li a {
@@ -61,17 +64,59 @@ nav ul li a {
     text-decoration: none;
     font-weight: bold;
     font-size: 1.1rem;
+    transition: color 0.3s ease;
 }
 
-nav ul li a:hover {
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #3e2723;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+    list-style: none;
+    border-radius: 4px;
+    padding: 10px 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dropdown-content li {
+    width: 100%;
+}
+
+.dropdown-content li a {
+    padding: 10px 20px;
+    display: block;
+    font-size: 1rem;
+}
+.dropdown:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+nav ul li a:hover, .dropdown-content li a:hover {
+    color: #bfc1bb;
     text-decoration: underline;
+}
+
+nav form {
+    display: flex;
+    gap: 8px;
 }
 
 nav form input[type="search"] {
     padding: 8px 12px;
     border: none;
     border-radius: 4px;
-    width: 200px;
+    width: 180px;
 }
 
 nav form input[type="submit"] {
@@ -82,34 +127,77 @@ nav form input[type="submit"] {
     border-radius: 4px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+nav form input[type="submit"]:hover {
+    background-color: #5d3a34;
+}
+
+.parallax-banner {
+    background-image: url('parillera.jpg'); 
+    height: 300px;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.85);
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
 }
 
 main {
     display: flex;
-    gap: 40px;
+    gap: 30px;
 }
 
 article {
-    width: 700px;
+    flex: 2; 
     background: white;
     padding: 30px;
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
-
 article h2 {
     text-align: center;
     font-size: 2rem;
     margin-bottom: 20px;
+    color: #3e2723;
 }
 
 aside {
-    width: 360px; 
+    flex: 1;
     background: #efebe9;
     padding: 25px;
     border-radius: 8px;
     height: fit-content;
+}
+
+aside ul {
+    list-style-position: inside;
+    margin-top: 10px;
+}
+
+aside ul li {
+    margin-bottom: 10px;
+}
+
+aside ul li a {
+    color: #d84315;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+aside ul li a:hover {
+    text-decoration: underline;
 }
 
 h2, h3 {
@@ -125,35 +213,103 @@ p {
 }
 
 img {
-    width: 350px;
-    height: 250px;
-    object-fit: cover; 
+    max-width: 100%;
+    height: auto;
     display: block;
     margin: 20px auto;
     border-radius: 6px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
-center {
-    all: unset; 
+.carousel-container {
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 25px auto;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.carousel-slide {
+    display: flex;
+    width: 400%; 
+    animation: asadoCarrusel 16s infinite ease-in-out;
+}
+
+.carousel-slide img {
+    width: 25%; 
+    height: 350px;
+    object-fit: cover;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+@keyframes asadoCarrusel {
+    0%, 20% { transform: translateX(0%); }
+    25%, 45% { transform: translateX(-25%); }
+    50%, 70% { transform: translateX(-50%); }
+    75%, 95% { transform: translateX(-75%); }
+    100% { transform: translateX(0%); }
 }
 
 
-main:only-child, 
-article:only-child {
-    max-width: 900px;
-    margin: 0 auto;
-    float: none;
+.accordion-wrapper {
+    margin: 30px 0;
+}
+
+.accordion-step {
+    background-color: #f9f9f9;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border-left: 5px solid #d84315;
+    padding: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.accordion-step[open] {
+    background-color: #f1f1f1;
+}
+
+.accordion-step summary {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #3e2723;
+    cursor: pointer;
+    outline: none;
+    list-style: none; 
+}
+
+.accordion-step summary::-webkit-details-marker {
+  
+      display: none; 
+
+}
+
+.accordion-step p {
+    margin-top: 12px;
+    margin-bottom: 0;
+    animation: animarAcordeon 0.4s ease-out forwards;
+}
+
+@keyframes animarAcordeon {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; 
+    margin: 30px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 30px 0;
     background: white;
-    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
 th, td {
@@ -173,23 +329,40 @@ tr:nth-child(even) {
 }
 
 table img {
-    width: 150px;
+    width: 120px;
     height: auto;
     margin: 0;
+    box-shadow: none;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    padding: 20px;
 }
 
 #loginForm {
-    width: 450px; 
-    margin: 60px auto;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
     background: white;
     padding: 40px;
     border-radius: 8px;
     box-shadow: 0 6px 15px rgba(0,0,0,0.1);
 }
 
+#loginForm h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #3e2723;
+}
+
 #loginForm label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-weight: bold;
     color: #3e2723;
 }
@@ -201,6 +374,7 @@ table img {
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
+    margin-bottom: 20px;
 }
 
 #loginForm button {
@@ -213,18 +387,59 @@ table img {
     font-size: 1.1rem;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
 }
 
 #loginForm button:hover {
     background-color: #bf360c;
 }
 
+#loginForm button:active {
+    transform: scale(0.98);
+}
+
 footer {
     text-align: center;
     padding: 30px;
-    margin-top: 60px;
-    color: #777;
-    font-size: 1rem;
-    border-top: 1px solid #ddd;
+    margin-top: 40px;
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+@media (max-width: 850px) {
+    main {
+        flex-direction: column;
+    }
+    .parallax-banner {
+        background-attachment: scroll;
+        height: 200px;
+    }
+}
+@media (max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+    .dropdown-content {
+        position: relative;
+        top: 0;
+        box-shadow: none;
+        background-color: rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    nav form {
+        width: 100%;
+    }
+    nav form input[type="search"] {
+        width: 100%;
+    }
 }

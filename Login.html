@@ -2,35 +2,50 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="estilos.css">
-    
-    <title>Inicio de Sesión con Guardado</title>
+    <title>Los Peaky Carnes - Login</title>
 </head>
 <body>
 
-    <h2>Iniciar Sesión</h2>
+    <header>
+      <h1>Comunidad Los Peaky Carnes</h1>
+      <p>Accede para guardar tus recetas favoritas</p>
+    </header>
 
-    <form id="loginForm">
-        
-        <div>
-            <label for="usuario">Usuario o Correo:</label>
-            <input type="text" id="usuario" name="username" required>
-        </div>
-        
-        <br>
+    <nav>
+      <ul>
+        <li><a href="Index.html">Inicio</a></li>
+        <li class="dropdown">
+            <a href="#">Conocimiento Parrillero ▾</a>
+            <ul class="dropdown-content">
+                <li><a href="Tipo de Parilleras.html">Tipos de Parrilleras</a></li>
+                <li><a href="Carbones.html">Tipos de Carbones</a></li>
+            </ul>
+        </li>
+        <li><a href="Login.html">Login</a></li>
+      </ul>
+    </nav>
 
-        <div>
-            <label for="contrasena">Contraseña:</label>
-            <input type="password" id="contrasena" name="password" required>
-        </div>
+    <div class="login-container">
+        <form id="loginForm">
+            <h2>Iniciar Sesión</h2>
+            <div>
+                <label for="usuario">Usuario o Correo:</label>
+                <input type="text" id="usuario" name="username" required>
+            </div>
+            <div>
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" name="password" required>
+            </div>
+            <div>
+                <button type="submit">Ingresar</button>
+            </div>
+        </form>
+    </div>
 
-        <br>
-
-        <div>
-            <button type="submit">Ingresar</button>
-        </div>
-
-    </form>
-    <script src="script.js"></script>
+    <footer>
+      <p>© 2026 Jesus Gamez. Todos los derechos reservados.</p>
+    </footer>
 </body>
 </html>

@@ -1,5 +1,4 @@
 
-
 const formulario = document.getElementById('loginForm');
 
 formulario.addEventListener('submit', function(evento) {
